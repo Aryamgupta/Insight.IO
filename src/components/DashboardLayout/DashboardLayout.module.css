@@ -1,0 +1,504 @@
+.container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Primary and Secondary Views */
+.primaryView {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-base);
+  background-color: #1a1a1a;
+}
+
+.pipContainer {
+  position: absolute;
+  bottom: 2rem;
+  left: 140px; /* offset from sidebar + zoom controls */
+  width: 320px;
+  height: 200px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  z-index: var(--z-pip);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: transform 0.2s;
+  background-color: #2a2a2a;
+}
+
+.pipContainer:hover {
+  transform: scale(1.02);
+}
+
+.viewMain {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-base);
+  background-color: #1a1a1a;
+}
+
+.viewPip {
+  position: absolute;
+  bottom: 2rem;
+  left: 140px;
+  width: 320px;
+  height: 200px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  z-index: var(--z-pip);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: #2a2a2a;
+}
+
+.viewPip:hover {
+  transform: scale(1.02);
+}
+
+/* We don't need .pipContainer or .primaryView anymore if we use the above, but keeping them safe */
+.primaryView {
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-base);
+  background-color: #1a1a1a;
+}
+
+/* Common Widget Styles */
+.statusPanel, .goalBtn, .telemetryPanel, .viewToggleBtn, .modePanel, .initiateBtn {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  gap: 0.75rem;
+}
+
+/* Top Left */
+.topLeft {
+  position: absolute;
+  top: 1.5rem;
+  left: 100px;
+  z-index: var(--z-overlay);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.statusPanel {
+  background: white;
+  border-radius: var(--radius-full);
+  padding: 0.25rem 0.25rem 0.25rem 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #1e293b;
+}
+
+.statusLabel {
+  color: #94a3b8;
+  font-size: 0.7rem;
+  font-weight: 500;
+}
+
+.statusValue {
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: #1e293b;
+  margin-right: 0.5rem;
+}
+
+.pauseBtn {
+  background: var(--panel-bg);
+  color: white;
+  border-radius: var(--radius-full);
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+}
+
+.goalBtn {
+  background: white;
+  color: #1e293b;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.25rem 0.25rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.goalBtn:hover {
+  transform: scale(1.02);
+}
+
+.iconCircle {
+  background: var(--panel-bg);
+  color: white;
+  border-radius: var(--radius-full);
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Top Center */
+.topCenter {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-overlay);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.telemetryPanel {
+  gap: 1.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+
+  border-top-left-radius: 0px !important;
+  border-top-right-radius: 0px !important;
+  padding: 25px;
+}
+
+.telemetryItem {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.greenDot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-green);
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: 0 0 6px var(--accent-green);
+}
+
+.viewToggleBtn {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.4rem 1.5rem;
+}
+
+/* Top Right */
+.topRight {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  z-index: var(--z-overlay);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.modePanel {
+  border-radius: var(--radius-full);
+  padding: 0.25rem 0.25rem 0.25rem 1.25rem;
+  background: white;
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.modeLabelText {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #475569;
+}
+
+.modeToggleTrack {
+  position: relative;
+  display: flex;
+  background: #cbd5e1;
+  border-radius: var(--radius-full);
+  padding: 0.15rem;
+  cursor: pointer;
+  width: 140px;
+}
+
+.modeSlider {
+  position: absolute;
+  top: 0.15rem;
+  bottom: 0.15rem;
+  width: calc(50% - 0.15rem);
+  background: var(--panel-bg);
+  border-radius: var(--radius-full);
+  transition: transform 0.3s ease;
+  z-index: 1;
+}
+
+.sliderAuto {
+  transform: translateX(0);
+}
+
+.sliderManual {
+  transform: translateX(100%);
+}
+
+.modeOption {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  text-align: center;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.4rem 0;
+  transition: color 0.3s ease;
+}
+
+.textWhite {
+  color: white;
+}
+
+.textDark {
+  color: #334155;
+}
+
+.initiateBtn {
+  background: white;
+  color: #1e293b;
+  border-radius: var(--radius-full);
+  padding: 0.25rem 0.25rem 0.25rem 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+
+.initiateBtn:hover {
+  transform: scale(1.02);
+}
+
+.initiateText {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.initiateIconCircle {
+  background: var(--panel-bg);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Bottom Left - Zoom */
+.zoomControls {
+  position: absolute;
+  bottom: 2rem;
+  left: 100px;
+  z-index: var(--z-overlay);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  height: 180px;
+  background: rgba(255,255,255,0.5);
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  border-radius: 0px !important;
+  padding: 1px;
+}
+
+.zoomBtn {
+  background: var(--panel-bg);
+  border-radius: var(--radius-full);
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+}
+
+.zoomSlider {
+  width: 2px;
+  height: 100px;
+  background: var(--panel-bg);
+  position: relative;
+  margin: 0.5rem 0;
+}
+
+.zoomSliderThumb {
+  width: 12px;
+  height: 12px;
+  background: var(--panel-bg);
+  border-radius: var(--radius-full);
+  position: absolute;
+  left: 50%;
+  top: 70%;
+  transform: translate(-50%, -50%);
+}
+
+/* Bottom Right - Controls */
+.bottomRight {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: var(--z-overlay);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* E-Stop Button */
+.estopBtn {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: #facc15;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  transition: transform 0.1s;
+}
+
+.estopBtn:active {
+  transform: scale(0.95);
+}
+
+.estopInner {
+  width: 80px;
+  height: 80px;
+  background: #e11d48;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.estopCharTop {
+  position: absolute;
+  top: 2px;
+  left: 50%;
+  height: 53px;
+  transform-origin: bottom center;
+  font-size: 0.65rem;
+  font-weight: 900;
+  color: #1e293b;
+  letter-spacing: 1px;
+  z-index: 3;
+}
+
+.estopCharBot {
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  height: 53px;
+  transform-origin: top center;
+  font-size: 0.75rem;
+  font-weight: 900;
+  color: #1e293b;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 3;
+}
+
+/* D-Pad Container */
+.dpadContainer {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  background: #1e293b;
+  border-radius: 50%;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+}
+
+.dpadInner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 86px;
+  height: 86px;
+  background: #f1f5f9;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.dpadLetter {
+  position: absolute;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.dpadLetterTop { top: 6px; }
+.dpadLetterBottom { bottom: 6px; }
+.dpadLetterLeft { left: 8px; top: 50%; transform: translateY(-50%); }
+.dpadLetterRight { right: 8px; top: 50%; transform: translateY(-50%); }
+
+.dpadCenterText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.55rem;
+  font-weight: 700;
+  color: #94a3b8;
+  line-height: 1.2;
+}
+
+.dpadBtn {
+  position: absolute;
+  background: transparent;
+  border: none;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  z-index: 2;
+  transition: background 0.2s;
+}
+
+.dpadBtn:hover { background: rgba(255,255,255,0.1); }
+.dpadBtn:active { background: rgba(255,255,255,0.2); }
+
+.dpadBtnTop { top: 4px; left: 50%; transform: translateX(-50%); }
+.dpadBtnBottom { bottom: 4px; left: 50%; transform: translateX(-50%); }
+.dpadBtnLeft { left: 4px; top: 50%; transform: translateY(-50%); }
+.dpadBtnRight { right: 4px; top: 50%; transform: translateY(-50%); }

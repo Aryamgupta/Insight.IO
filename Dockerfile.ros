@@ -1,0 +1,12 @@
+FROM osrf/ros:humble-desktop
+
+# Install rosbridge_server and web_video_server
+RUN apt-get update && apt-get install -y \
+    ros-humble-rosbridge-suite \
+    ros-humble-web-video-server \
+    && rm -rf /var/lib/apt/lists/*
+
+# Run both servers when the container starts
+CMD bash -c "source /opt/ros/humble/setup.bash && \
+    ros2 run web_video_server web_video_server & \
+    ros2 run rosbridge_server rosbridge_websocket"

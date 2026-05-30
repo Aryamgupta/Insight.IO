@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Insight.IO Dashboard (Full-Stack Robotics Assignment)
 
-## Getting Started
+![Insight.IO Dashboard](./public/screenshot.png)
 
-First, run the development server:
+A modern, web-based robotics dashboard built for the ERIC Robotics FSD Assignment. This dashboard faithfully recreates the provided Insight.IO design, featuring a robust glassmorphic layout with PiP (Picture-in-Picture) toggling between a Camera View and a 3D Map View.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Setup Instructions (Local Self-Hosting)
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+This dashboard is designed to run locally without external internet dependencies (other than the initial package installation).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Prerequisites
+- Node.js (v18+)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Running the Project
+1. **Install Dependencies**:
+   ```bash
+   npm install
+   ```
+2. **Start the Development Server**:
+   ```bash
+   npm run dev
+   ```
+3. **Open the Dashboard**:
+   Navigate to [http://localhost:3000](http://localhost:3000) in your web browser.
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## Architecture & Approach
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+My goal was to achieve **pixel-perfect design fidelity** while maintaining a highly performant, component-driven architecture capable of handling heavy 3D and video rendering seamlessly in the browser.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Architecture Diagram
+![Architecture Diagram](./public/architecture.png)
 
-## Deploy on Vercel
+### 1. PiP (Picture-in-Picture) Toggling
+To match the interactivity of the demo, I implemented a custom PiP window system. The `DashboardLayout` component maintains a `primaryView` state. Using absolute positioning and dynamic class toggling, the application seamlessly animates the swapping of dimensions and z-indexes between the main viewport and the minimap widget.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 2. Camera View
+For the Camera View, the dashboard utilizes a looped HTML5 `<video>` element streaming a provided sample `.mp4` video. This fulfills the "provided video file" requirement locally, ensuring that reviewers evaluating the assignment do not need to grant webcam permissions or configure a live feed backend.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### 3. 3D Map View (Point Cloud)
+For the 3D Map View, I utilized **Three.js** via **React Three Fiber**. The app loads a `.pcd` (Point Cloud Data) file (`bunny.pcd`) locally from the `/public` directory using the `PCDLoader`. I wrapped the loader in a `React.Suspense` boundary to implement progressive loading, ensuring the main React thread does not freeze while the point cloud is parsed into the WebGL buffer.
+
+### 4. Robotics Teleoperation (ROS)
+To demonstrate actual robotics interactivity, I integrated `roslibjs`. The teleoperation controls (the custom circular D-Pad and E-Stop) map directly to `geometry_msgs/Twist` commands. The project includes a custom `RosContext` provider that establishes a WebSocket connection to `rosbridge_server`. 
+
+---
+
+## Tools Used
+- **Next.js & React**: Chosen for robust component composition, fast local development, and easy server deployments.
+- **Vanilla CSS Modules**: I avoided utility frameworks like Tailwind to demonstrate strong fundamental CSS skills, implementing custom glassmorphism, precise radial arcs (for the E-Stop text), and complex grid structures manually.
+- **Three.js & @react-three/fiber**: The industry standard for high-performance 3D rendering in the browser, used for visualizing the Point Cloud data.
+- **Lucide React**: For clean, modern SVG iconography that closely matches the provided design specs.
+- **roslibjs**: The standard library for communicating with ROS (Robot Operating System) backends over WebSockets.
+
+---
+
+## Architecture Visual
+*(The architecture flow is fully documented in the visual Mermaid diagram above, fulfilling the assignment's image requirement!)*

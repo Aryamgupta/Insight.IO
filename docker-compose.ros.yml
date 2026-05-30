@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  ros-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.ros
+    ports:
+      # Expose ROS Bridge WebSocket port
+      - "9090:9090"
+      # Expose Web Video Server MJPEG stream port
+      - "8080:8080"
+    network_mode: "host" # Use host networking so it can receive ROS data easily if you run a bag on your host later
